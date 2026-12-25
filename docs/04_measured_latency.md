@@ -58,7 +58,7 @@ per-MAC than this estimate (they don't fill the 64 PEs), so real latency skews t
 → In `common`, the **second conv of each stage** (1, 3, 5 — same-channel, at the stage's input
 resolution) costs ~73% of the work. The classifier (1×1 after global-avg-pool) is essentially free.
 
-## 3. What we can / can't measure on the MAX78000FTHR
+## 3. What can / can't be measured on the MAX78000FTHR
 - ✅ Total inference latency (measured), throughput, MAC/cycle (derived), per-layer MAC split (exact).
 - ❌ Per-layer *measured* latency — `--one-shot` is MAX78002-only.
 - ❌ 100 MHz CNN — MAX78000 CNN is capped at **PCLK 50 MHz** (PLL/`--max-speed` is MAX78002-only).

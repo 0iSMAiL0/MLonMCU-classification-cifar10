@@ -39,7 +39,7 @@ one 32-bit word per pixel as `0x00bbggrr`, each channel shifted from `[0,255]` t
 streaming FIFO. The camera is set to **32×32 directly** — no rescaling needed, the
 sensor output already matches the model input.
 
-### Camera capture — two non-obvious details (cost us a debug round)
+### Camera capture — two non-obvious details (cost me a debug round)
 1. **RGB888 is stored 4 bytes/pixel, not 3.** The OV7692 driver expands each pixel
    to a 32-bit word `0x00bbggrr` (MSB = padding), so a 32×32 frame is
    `32*32*4 = 4096` bytes (`imgLen=4096`). The capture loop strides **`k += 4`**
@@ -111,7 +111,7 @@ only adds `MXC_OPTIMIZE_CFLAGS = -O2` (the CameraIF DMA timing needs `-O2`).
 
 > **Why not 100 MHz?** The MAX78000 CNN accelerator clock source is **PCLK = 50 MHz**
 > — that is the hard ceiling. The 100 MHz CNN / PLL path is a **MAX78002-only**
-> feature (the synthesizer rejects `--pll`/`--max-speed` on the MAX78000). So we
+> feature (the synthesizer rejects `--pll`/`--max-speed` on the MAX78000). So I
 > can only divide the 50 MHz **down**. That down-clock still gives a clean
 > **clock ↔ latency ↔ power** slide: latency scales ~×divider, power drops.
 

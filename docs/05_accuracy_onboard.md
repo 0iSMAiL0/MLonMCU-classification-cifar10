@@ -3,7 +3,7 @@
 Streams real CIFAR-10 **test** images to the MAX78000FTHR over UART, classifies
 each on the CNN accelerator, and reports **measured-on-hardware** accuracy,
 latency, per-class accuracy, and the confusion matrix — for every model. This is
-how we get final results that don't depend on camera framing, and it directly
+how I get final results that don't depend on camera framing, and it directly
 checks whether **4-bit `common`** is actually accurate.
 
 ## Why this exists

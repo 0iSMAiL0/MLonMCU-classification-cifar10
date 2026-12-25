@@ -1,8 +1,8 @@
 # MAX78000 — CPU-only vs CNN-accelerator inference
 
-How much does the dedicated CNN accelerator actually buy us? These projects run
+How much does the dedicated CNN accelerator actually buy? These projects run
 the **same quantized maxvgg networks entirely in software** on the MAX78000's
-Cortex-M4 core (Arm CMSIS-NN q7 kernels, accelerator **not used**), so we can put
+Cortex-M4 core (Arm CMSIS-NN q7 kernels, accelerator **not used**), so I can put
 the CPU latency next to the accelerator's measured numbers.
 
 ## Projects (build + flash from Eclipse, like the others)
@@ -79,7 +79,7 @@ dedicated hardware; the larger models will widen the gap.
   build → the software path is numerically faithful (extra correctness check).
 
 ## Per-layer CPU timing (measured) — and why it's the opposite of the accelerator
-On the CPU `cnn_run()` is a sequence of C calls, so we can time **each layer**
+On the CPU `cnn_run()` is a sequence of C calls, so I can time **each layer**
 (`cnn_layer_us[]`, printed by `*_cpu`). The accelerator **cannot** do this on the
 MAX78000 (`--one-shot` is MAX78002-only), so this view is CPU-exclusive.
 

@@ -25,18 +25,18 @@ magnitude, not lab-measured.
   ~4 TOPS at ~2 W. During short CIFAR inferences it is not at sustained peak.
 - Estimate used here: **P_TPU ≈ 2.0 W** active during inference (conservative,
   peak-ish). Energy_per_inf = 2.0 W × latency. (A 'typical' ~0.5–1 W would scale
-  the Coral energy down 2–4×; we use the datasheet peak as the labeled estimate.)
+  the Coral energy down 2–4×; I use the datasheet peak as the labeled estimate.)
 - Caveat: Coral's fixed per-inference overhead means tiny models spend most of
   their ~700 µs floor on non-compute work, so their J/MAC looks worse.
 
 ## Derived metrics (these ARE rigorous — from measured latency + known clock)
 - **GMAC/s** (throughput) = MACs / latency_seconds.
 - **MACs/cycle** = MACs / (latency_seconds × clock_Hz).
-  - MAX78000 CNN clock = 50 MHz (PCLK; documented + what we set).
+  - MAX78000 CNN clock = 50 MHz (PCLK; documented + what I set).
   - Coral Edge TPU core clock = **250 MHz** — VERIFIED, not assumed: coralmicro
     `OpenDevice()` defaults to `PerformanceMode::kHigh` (edgetpu_manager.h:118),
-    and kHigh sets the GCB (TPU core) clock to 250 MHz (edgetpu_driver.cc). Our
-    apps call OpenDevice() with no arg. (kMax would be 500 MHz; we don't use it.)
+    and kHigh sets the GCB (TPU core) clock to 250 MHz (edgetpu_driver.cc). My
+    apps call OpenDevice() with no arg. (kMax would be 500 MHz; I don't use it.)
     NOTE: a TPU "cycle" is fuzzy (systolic array, not a scalar core), so Coral
     MACs/cycle is an *effective* figure; GMAC/s needs no clock and is preferred.
 - **MACs/J** (energy efficiency) = MACs / energy_per_inf  (uses the ESTIMATED

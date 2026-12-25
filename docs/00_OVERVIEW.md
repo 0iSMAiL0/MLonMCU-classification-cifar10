@@ -21,7 +21,7 @@ Micro** (Edge TPU). The work has two halves:
 
 All are self-derived VGG-style nets (3×3 convs + BN + ReLU + max-pool + global
 average pool + small FC). No ResNet/MobileNet copied — see `02_architectures.md`
-for why (we *tested* a ResNet variant; it didn't beat our tuned VGG).
+for why (I *tested* a ResNet variant; it didn't beat my tuned VGG).
 
 ## Headline measured results (all on the actual MAX78000FTHR)
 | model  | accuracy (QAT) | accel latency @50 MHz | M4 CPU @100 MHz | accel speedup |

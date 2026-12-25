@@ -1,6 +1,6 @@
 # Host model search (TensorFlow/Keras) — what each technique bought
 
-Before touching the boards, we ran a controlled CIFAR-10 ablation campaign on the
+Before touching the boards, I ran a controlled CIFAR-10 ablation campaign on the
 host to *arrive at* a good, deployable architecture and to measure what each ML
 technique actually contributes. Two passes:
 
@@ -50,7 +50,7 @@ Figure: `plots/accuracy_vs_size.png` (accuracy vs params, MAX78000-legal flagged
 90.4 % INT8 vs unconstrained Coral 92.0 %) — and the *recipe* (long SGD training)
 mattered far more than any single architectural trick.
 
-## Correctness & no-leakage (talking points)
+## Correctness & no-leakage
 - **Params/MACs** hand-derived and match the analyzer (e.g. F1 = 289,649;
   A1 ≈ 10.3 MMAC ✓).
 - **No leakage:** gradients only saw train; normalization stats + INT8 calibration

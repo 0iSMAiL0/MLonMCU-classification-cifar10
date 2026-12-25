@@ -1,6 +1,6 @@
 # The architectures, and the deployment choice
 
-## The progression (how we *arrived* at the model)
+## The progression (how I *arrived* at the model)
 1. **A0 baseline** — plain 2-conv CNN with a `Flatten → Dense(128)` head. 96 % of
    its 546K params live in that one Dense, and the head needs 4096 FC inputs →
    **illegal on the MAX78000** (FC ≤ 1024). *Lesson: the dense head, not the
@@ -16,10 +16,9 @@
    → 90.4 % INT8. **This is the deployed common model.**
 
 ## Why VGG-style, not a famous architecture
-- **ResNet (F2):** we *tested* a MAX-legal residual variant. It scored **90.7 %
-  vs F1's 90.6 %** — no meaningful gain (within run-to-run noise). So we keep the
-  simpler net we built ourselves rather than adopt skip connections. Good talking
-  point: *"we even tried residuals; they didn't beat our tuned VGG at this scale."*
+- **ResNet (F2):** I *tested* a MAX-legal residual variant. It scored **90.7 %
+  vs F1's 90.6 %** — no meaningful gain (within run-to-run noise). So I kept the
+  simpler net I built myself rather than adopt skip connections.
 - **MobileNet (F4):** depthwise-separable convs reach ~90 % at **0.9 MMAC** (≈40×
   cheaper) — but the **MAX78000 can't run depthwise conv**, so it's Coral-only.
 
