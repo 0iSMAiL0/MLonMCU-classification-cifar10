@@ -1,0 +1,12 @@
+WARNING: Cannot run "yamllint" linter to check networks/maxvgg_common.yaml
+NOTICE: --overwrite specified, writing to synthed_max/maxvgg_common even though it exists.
+Arranging weights... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+Storing weights...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+Creating network...  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+Configuring device: MAX78000
+Reading networks/maxvgg_common.yaml to configure network...
+WARNING: Cannot run "yamllint" linter to check networks/maxvgg_common.yaml
+Reading trained_max/maxvgg_common_q8.pth.tar to configure network weights...
+Configuring data set: CIFAR-10.
+maxvgg_common...
+NOTICE: --overwrite specified, writing to synthed_max/maxvgg_common even though it exists.

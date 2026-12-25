@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-06-02T03:37:24",
+  "name": "B2_no_aug",
+  "family": "vgg",
+  "n_params": 95217,
+  "weight_kb_8bit": 92.1,
+  "weight_kb_4bit": 46.1,
+  "peak_act_kb": 64.0,
+  "total_mmac": 10.32,
+  "epochs": 35,
+  "test_acc_float": 0.771,
+  "test_acc_int8": 0.7696,
+  "max78000_fit": true,
+  "tflite_kb": 103.8,
+  "notes": "ablate data augmentation",
+  "issues": [],
+  "extra": {
+    "train_time_s": 639.4,
+    "cfg": {
+      "name": "B2_no_aug",
+      "family": "vgg",
+      "phase": "B",
+      "epochs": 35,
+      "notes": "ablate data augmentation",
+      "augment": false,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          32,
+          64,
+          128
+        ],
+        "use_bn": true,
+        "dropout": 0.2,
+        "name": "B2_no_aug",
+        "blocks": 1,
+        "head": "gap"
+      }
+    },
+    "best_val_acc": 0.7720999717712402,
+    "final_val_acc": 0.7710000276565552
+  }
+}

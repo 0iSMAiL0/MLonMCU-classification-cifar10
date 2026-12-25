@@ -1,0 +1,74 @@
+[
+  {
+    "name": "F4_small",
+    "mmac": 2.27,
+    "params": 14442,
+    "host_int8": 0.8128,
+    "board_acc": 0.8165,
+    "lat_best_us": 884,
+    "type": "separable"
+  },
+  {
+    "name": "KD1_F4small_from_F4big",
+    "mmac": 2.27,
+    "params": 14442,
+    "host_int8": 0.8181,
+    "board_acc": 0.8095,
+    "lat_best_us": 887,
+    "type": "separable"
+  },
+  {
+    "name": "KD2_fast_from_F6",
+    "mmac": 10.32,
+    "params": 95210,
+    "host_int8": 0.8426,
+    "board_acc": 0.8425,
+    "lat_best_us": 743,
+    "type": "plain"
+  },
+  {
+    "name": "fast_vgg",
+    "mmac": 10.32,
+    "params": 95210,
+    "host_int8": 0.8351,
+    "board_acc": 0.8375,
+    "lat_best_us": 746,
+    "type": "plain"
+  },
+  {
+    "name": "F4_coral_mobilenet",
+    "mmac": 21.31,
+    "params": 142218,
+    "host_int8": 0.9076,
+    "board_acc": 0.9075,
+    "lat_best_us": 1391,
+    "type": "separable"
+  },
+  {
+    "name": "common_vgg",
+    "mmac": 38.63,
+    "params": 289642,
+    "host_int8": 0.906,
+    "board_acc": 0.906,
+    "lat_best_us": 975,
+    "type": "plain"
+  },
+  {
+    "name": "F4_big",
+    "mmac": 75.98,
+    "params": 512362,
+    "host_int8": 0.9069,
+    "board_acc": 0.9125,
+    "lat_best_us": 2114,
+    "type": "separable"
+  },
+  {
+    "name": "F6_coral_big",
+    "mmac": 152.77,
+    "params": 1150666,
+    "host_int8": 0.9291,
+    "board_acc": 0.9335,
+    "lat_best_us": 1228,
+    "type": "plain"
+  }
+]

@@ -1,0 +1,7 @@
+---
+# 4-bit weight QAT (vs the 8-bit policy) to show the MAX78000 weight-memory / accuracy
+# tradeoff: 4-bit halves on-device weight storage and is hardware-supported.
+start_epoch: 210
+weight_bits: 4
+shift_quantile: 0.995
+outlier_removal_z_score: 2

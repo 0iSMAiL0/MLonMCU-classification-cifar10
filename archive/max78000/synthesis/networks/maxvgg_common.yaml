@@ -1,0 +1,55 @@
+---
+# MAX78000 network description for maxvgg_common (accuracy model): 32->64->128, 2 conv/stage.
+arch: maxvgg_common
+dataset: CIFAR-10
+layers:
+  - out_offset: 0x2000
+    processors: 0x0000000000000007      # 3 in (HWC)
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+    data_format: HWC
+  - out_offset: 0x0000
+    processors: 0x00000000ffffffff      # 32 in
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+  - max_pool: 2
+    pool_stride: 2
+    out_offset: 0x2000
+    processors: 0x00000000ffffffff      # 32 in -> 64 out (after pool)
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+  - out_offset: 0x0000
+    processors: 0xffffffffffffffff      # 64 in
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+  - max_pool: 2
+    pool_stride: 2
+    out_offset: 0x2000
+    processors: 0xffffffffffffffff      # 64 in -> 128 out
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+  - out_offset: 0x0000
+    processors: 0xffffffffffffffff      # 128 in (multi-pass)
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+  - avg_pool: 8
+    pool_stride: 8
+    out_offset: 0x2000
+    processors: 0xffffffffffffffff      # 128 in (multi-pass)
+    operation: conv2d
+    kernel_size: 1x1
+    pad: 0
+    output_width: 32
+    activate: None

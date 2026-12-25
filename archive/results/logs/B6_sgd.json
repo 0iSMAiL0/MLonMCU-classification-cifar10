@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-06-02T10:47:06",
+  "name": "B6_sgd",
+  "family": "vgg",
+  "n_params": 95217,
+  "weight_kb_8bit": 92.1,
+  "weight_kb_4bit": 46.1,
+  "peak_act_kb": 64.0,
+  "total_mmac": 10.32,
+  "epochs": 35,
+  "test_acc_float": 0.7829,
+  "test_acc_int8": 0.7828,
+  "max78000_fit": true,
+  "tflite_kb": 103.7,
+  "notes": "SGD+momentum+cosine vs Adam",
+  "issues": [],
+  "extra": {
+    "train_time_s": 531.6,
+    "cfg": {
+      "name": "B6_sgd",
+      "family": "vgg",
+      "phase": "B",
+      "epochs": 35,
+      "notes": "SGD+momentum+cosine vs Adam",
+      "augment": true,
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          32,
+          64,
+          128
+        ],
+        "use_bn": true,
+        "dropout": 0.2,
+        "name": "B6_sgd",
+        "blocks": 1,
+        "head": "gap"
+      }
+    },
+    "best_val_acc": 0.7868000268936157,
+    "final_val_acc": 0.7828999757766724
+  }
+}

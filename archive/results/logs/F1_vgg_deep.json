@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-06-02T17:08:44",
+  "name": "F1_vgg_deep",
+  "family": "vgg",
+  "n_params": 289649,
+  "weight_kb_8bit": 281.1,
+  "weight_kb_4bit": 140.6,
+  "peak_act_kb": 64.0,
+  "total_mmac": 38.63,
+  "epochs": 200,
+  "test_acc_float": 0.9055,
+  "test_acc_int8": 0.9036,
+  "max78000_fit": true,
+  "tflite_kb": 301.1,
+  "notes": "MAX-legal: deeper VGG [32,64,128]x2 (run1 leader C2) retrained long with SGD",
+  "issues": [],
+  "extra": {
+    "train_time_s": 6750.3,
+    "cfg": {
+      "name": "F1_vgg_deep",
+      "family": "vgg",
+      "phase": "F",
+      "epochs": 200,
+      "augment": true,
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "lr_schedule": "cosine",
+      "weight_decay": 0.0005,
+      "weight_bits": 8,
+      "val_size": 5000,
+      "notes": "MAX-legal: deeper VGG [32,64,128]x2 (run1 leader C2) retrained long with SGD",
+      "arch": {
+        "name": "F1_vgg_deep",
+        "widths": [
+          32,
+          64,
+          128
+        ],
+        "blocks": 2,
+        "head": "gap",
+        "use_bn": true,
+        "dropout": 0.3
+      }
+    },
+    "held_out_val": true,
+    "best_val_acc": 0.9061999917030334,
+    "final_val_acc": 0.9056000113487244
+  }
+}

@@ -1,0 +1,8 @@
+model,family,MMAC,host_int8_acc,board_acc,latency_best_us,inf_per_s
+tiny,plain,2.8,0.7573,0.763,695,1439
+fast,plain,10.32,0.8351,0.8375,746,1340
+big,plain,38.63,0.906,0.906,975,1026
+large,plain,152.77,0.9291,0.9335,1228,814
+separable_small,separable,2.27,0.8128,0.8165,884,1131
+separable_medium,separable,21.31,0.9076,0.9075,1391,719
+separable_large,separable,75.98,0.9069,0.9125,2114,473

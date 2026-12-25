@@ -1,0 +1,19 @@
+ai8xize.py --test-dir synthed_max --prefix maxvgg_common_4bit --checkpoint-file trained_max/maxvgg_common_4bit_q4.pth.tar --config-file networks/maxvgg_common.yaml --device MAX78000 --compact-data --mexpress --softmax --timer 0 --board-name FTHR_RevA --overwrite
+MAX78000
+
+maxvgg_common_4bit
+WARNING: Layer 6: All bias values are zero. Ignoring the input.
+SUMMARY OF OPS
+Hardware: 38,806,784 ops (38,634,752 macc; 163,840 comp; 8,192 add; 0 mul; 0 bitwise)
+  Layer 0: 917,504 ops (884,736 macc; 32,768 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 1: 9,469,952 ops (9,437,184 macc; 32,768 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 2: 4,767,744 ops (4,718,592 macc; 49,152 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 3: 9,453,568 ops (9,437,184 macc; 16,384 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 4: 4,743,168 ops (4,718,592 macc; 24,576 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 5: 9,445,376 ops (9,437,184 macc; 8,192 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 6: 9,472 ops (1,280 macc; 0 comp; 8,192 add; 0 mul; 0 bitwise)
+
+RESOURCE USAGE
+Weight memory: 143,920 bytes out of 442,368 bytes total (32.5%)
+Bias memory:   448 bytes out of 2,048 bytes total (21.9%)
+

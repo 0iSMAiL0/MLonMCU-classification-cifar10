@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-06-02T10:29:13",
+  "name": "B4_l2",
+  "family": "vgg",
+  "n_params": 95217,
+  "weight_kb_8bit": 92.1,
+  "weight_kb_4bit": 46.1,
+  "peak_act_kb": 64.0,
+  "total_mmac": 10.32,
+  "epochs": 35,
+  "test_acc_float": 0.7509,
+  "test_acc_int8": 0.7466,
+  "max78000_fit": true,
+  "tflite_kb": 103.7,
+  "notes": "+ L2 weight decay 1e-4",
+  "issues": [],
+  "extra": {
+    "train_time_s": 24147.6,
+    "cfg": {
+      "name": "B4_l2",
+      "family": "vgg",
+      "phase": "B",
+      "epochs": 35,
+      "notes": "+ L2 weight decay 1e-4",
+      "augment": true,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          32,
+          64,
+          128
+        ],
+        "use_bn": true,
+        "dropout": 0.2,
+        "l2": 0.0001,
+        "name": "B4_l2",
+        "blocks": 1,
+        "head": "gap"
+      }
+    },
+    "best_val_acc": 0.7508999705314636,
+    "final_val_acc": 0.7508999705314636
+  }
+}

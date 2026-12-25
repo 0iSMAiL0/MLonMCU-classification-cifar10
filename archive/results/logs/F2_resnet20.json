@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-06-02T20:26:39",
+  "name": "F2_resnet20",
+  "family": "resnet",
+  "n_params": 274049,
+  "weight_kb_8bit": 264.6,
+  "weight_kb_4bit": 132.3,
+  "peak_act_kb": 32.0,
+  "total_mmac": 40.81,
+  "epochs": 200,
+  "test_acc_float": 0.9073,
+  "test_acc_int8": 0.9052,
+  "max78000_fit": true,
+  "tflite_kb": 306.1,
+  "notes": "MAX-legal ResNet-20-style (pooling downsample + residual Add); 274K/264KB",
+  "issues": [],
+  "extra": {
+    "train_time_s": 11858.3,
+    "cfg": {
+      "name": "F2_resnet20",
+      "family": "resnet",
+      "phase": "F",
+      "epochs": 200,
+      "augment": true,
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "lr_schedule": "cosine",
+      "weight_decay": 0.0005,
+      "weight_bits": 8,
+      "val_size": 5000,
+      "notes": "MAX-legal ResNet-20-style (pooling downsample + residual Add); 274K/264KB",
+      "arch": {
+        "name": "F2_resnet20",
+        "stem": 16,
+        "stages": [
+          [
+            16,
+            3
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            64,
+            3
+          ]
+        ],
+        "dropout": 0.1
+      }
+    },
+    "held_out_val": true,
+    "best_val_acc": 0.9115999937057495,
+    "final_val_acc": 0.9110000133514404
+  }
+}

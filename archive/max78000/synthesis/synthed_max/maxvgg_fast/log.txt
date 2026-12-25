@@ -1,0 +1,15 @@
+ai8xize.py --test-dir synthed_max --prefix maxvgg_fast --checkpoint-file trained_max/maxvgg_fast_q8.pth.tar --config-file networks/maxvgg_fast.yaml --device MAX78000 --compact-data --mexpress --softmax --timer 0 --board-name FTHR_RevA --overwrite
+MAX78000
+
+maxvgg_fast
+SUMMARY OF OPS
+Hardware: 10,437,888 ops (10,323,200 macc; 106,496 comp; 8,192 add; 0 mul; 0 bitwise)
+  Layer 0: 917,504 ops (884,736 macc; 32,768 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 1: 4,767,744 ops (4,718,592 macc; 49,152 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 2: 4,743,168 ops (4,718,592 macc; 24,576 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 3: 9,472 ops (1,280 macc; 0 comp; 8,192 add; 0 mul; 0 bitwise)
+
+RESOURCE USAGE
+Weight memory: 94,304 bytes out of 442,368 bytes total (21.3%)
+Bias memory:   234 bytes out of 2,048 bytes total (11.4%)
+

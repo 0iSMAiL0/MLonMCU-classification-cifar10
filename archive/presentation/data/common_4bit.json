@@ -1,0 +1,20 @@
+{
+  "model": "common_4bit",
+  "n": 100,
+  "accuracy": 0.89,
+  "latency_us_mean": 2629.0,
+  "latency_us_min": 2629,
+  "latency_us_max": 2629,
+  "per_class_acc": {
+    "airplane": 0.8,
+    "automobile": 1.0,
+    "bird": 0.9,
+    "cat": 0.7,
+    "deer": 0.9,
+    "dog": 0.8,
+    "frog": 0.9,
+    "horse": 0.9,
+    "ship": 1.0,
+    "truck": 1.0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-06-02T13:14:05",
+  "name": "C4_flatten_ok",
+  "family": "vgg",
+  "n_params": 67057,
+  "weight_kb_8bit": 64.9,
+  "weight_kb_4bit": 32.4,
+  "peak_act_kb": 64.0,
+  "total_mmac": 7.97,
+  "epochs": 35,
+  "test_acc_float": 0.7513,
+  "test_acc_int8": 0.7485,
+  "max78000_fit": true,
+  "tflite_kb": 75.6,
+  "notes": "flatten head: 4x4x64=1024 inputs => exactly MAX78000-legal",
+  "issues": [],
+  "extra": {
+    "train_time_s": 502.4,
+    "cfg": {
+      "name": "C4_flatten_ok",
+      "family": "vgg",
+      "phase": "C",
+      "epochs": 35,
+      "notes": "flatten head: 4x4x64=1024 inputs => exactly MAX78000-legal",
+      "augment": true,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          32,
+          64,
+          64
+        ],
+        "head": "flatten",
+        "use_bn": true,
+        "dropout": 0.3,
+        "name": "C4_flatten_ok",
+        "blocks": 1
+      }
+    },
+    "best_val_acc": 0.7512999773025513,
+    "final_val_acc": 0.7512999773025513
+  }
+}

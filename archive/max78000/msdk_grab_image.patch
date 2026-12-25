@@ -1,0 +1,13 @@
+diff --git a/Examples/MAX78000/CameraIF/pc_utility/grab_image.py b/Examples/MAX78000/CameraIF/pc_utility/grab_image.py
+index 8c3aed5a..15d91225 100644
+--- a/Examples/MAX78000/CameraIF/pc_utility/grab_image.py
++++ b/Examples/MAX78000/CameraIF/pc_utility/grab_image.py
+@@ -31,7 +31,7 @@ if len(sys.argv) == 3:
+ else:
+ 	comport  = sys.argv[1]
+ 	# Setup the default baudrate.
+-	baudRate = 921600  # 115200
++	baudRate = 115200  # 115200
+ 
+ READ_TIMEOUT = 15
+ 

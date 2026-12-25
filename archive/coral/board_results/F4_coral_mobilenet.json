@@ -1,0 +1,27 @@
+{
+  "model": "F4_coral_mobilenet",
+  "source": "Coral Dev Board Micro (Edge TPU), classify_cifar_file, 2000 stratified test images",
+  "n": 2000,
+  "accuracy": 0.9075,
+  "latency_best_us": 1391,
+  "latency_avg_us": 1516,
+  "latency_worst_us": 8148,
+  "latency_note": "best = steady-state; worst (8148) is one-time TPU warmup (first inference)",
+  "per_class_acc": {
+    "airplane": 0.89, "automobile": 0.945, "bird": 0.825, "cat": 0.80,
+    "deer": 0.91, "dog": 0.90, "frog": 0.94, "horse": 0.935,
+    "ship": 0.97, "truck": 0.96
+  },
+  "confusion": [
+    [178,3,1,2,1,0,3,3,8,1],
+    [1,189,0,0,0,0,0,0,2,8],
+    [4,0,165,2,13,6,7,2,1,0],
+    [0,0,5,160,7,19,4,5,0,0],
+    [0,1,3,3,182,5,3,2,1,0],
+    [0,0,2,13,2,180,2,1,0,0],
+    [1,0,1,2,4,2,188,1,0,1],
+    [0,0,2,2,4,4,0,187,0,1],
+    [4,0,2,0,0,0,0,0,194,0],
+    [2,2,0,0,0,0,0,0,4,192]
+  ]
+}

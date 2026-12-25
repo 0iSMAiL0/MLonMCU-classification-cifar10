@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-06-03T08:20:06",
+  "name": "F6_coral_big",
+  "family": "vgg",
+  "n_params": 1150673,
+  "weight_kb_8bit": 1120.2,
+  "weight_kb_4bit": 560.1,
+  "peak_act_kb": 128.0,
+  "total_mmac": 152.77,
+  "epochs": 200,
+  "test_acc_float": 0.9209,
+  "test_acc_int8": 0.9203,
+  "max78000_fit": false,
+  "tflite_kb": 1152.5,
+  "notes": "Coral high-ceiling (C3_big arch, 1.15M); SLOW on CPU - run LAST/optional",
+  "issues": [
+    "weights 1120KB@8b > budget"
+  ],
+  "extra": {
+    "train_time_s": 23940.6,
+    "cfg": {
+      "name": "F6_coral_big",
+      "family": "vgg",
+      "phase": "F",
+      "epochs": 200,
+      "augment": true,
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "lr_schedule": "cosine",
+      "weight_decay": 0.0005,
+      "weight_bits": 8,
+      "val_size": 5000,
+      "notes": "Coral high-ceiling (C3_big arch, 1.15M); SLOW on CPU - run LAST/optional",
+      "arch": {
+        "name": "F6_coral_big",
+        "widths": [
+          64,
+          128,
+          256
+        ],
+        "blocks": 2,
+        "head": "gap",
+        "use_bn": true,
+        "dropout": 0.3
+      }
+    },
+    "held_out_val": true,
+    "best_val_acc": 0.9277999997138977,
+    "final_val_acc": 0.925000011920929
+  }
+}

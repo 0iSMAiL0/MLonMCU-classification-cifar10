@@ -1,0 +1,29 @@
+
+===== REPORT (model=/models/common_vgg_int8_edgetpu.tflite, 2000 images) pass 1 =====
+accuracy : 1812/2000 = 90.60%
+latency  : avg 1090 us | best 975 us | worst 11968 us
+(first inference includes one-time TPU warmup; 'best' is steady-state)
+
+per-class accuracy:
+  airplane     86%  (173/200)
+  automobile   96%  (192/200)
+  bird         85%  (170/200)
+  cat          77%  (154/200)
+  deer         92%  (184/200)
+  dog          88%  (176/200)
+  frog         96%  (193/200)
+  horse        94%  (188/200)
+  ship         95%  (191/200)
+  truck        95%  (191/200)
+
+confusion (rows=true, cols=pred):
+CONF,173,2,5,1,2,0,1,1,11,4
+CONF,0,192,0,0,0,0,0,0,2,6
+CONF,8,0,170,2,7,3,8,2,0,0
+CONF,3,0,5,154,5,23,5,4,0,1
+CONF,0,1,2,2,184,2,4,5,0,0
+CONF,0,0,2,13,3,176,1,5,0,0
+CONF,0,0,2,3,0,1,193,0,0,1
+CONF,0,0,3,0,5,3,1,188,0,0
+CONF,5,1,2,0,0,0,0,0,191,1
+CONF,0,6,0,0,1,0,1,0,1,191

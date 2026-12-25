@@ -1,0 +1,285 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1780612318.320279 1542839 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1780612318.320645 1542839 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1780612319.831191 1542839 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1780612319.831639 1542839 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E0000 00:00:1780612324.320144 1542839 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+=== coral_accuracy: params=2,583,082  MMAC=342.4 ===
+Epoch 1/150
+391/391 - 277s - 708ms/step - accuracy: 0.3352 - loss: 1.8972 - val_accuracy: 0.3216 - val_loss: 2.0251
+Epoch 2/150
+391/391 - 274s - 701ms/step - accuracy: 0.5139 - loss: 1.3320 - val_accuracy: 0.5257 - val_loss: 1.3498
+Epoch 3/150
+391/391 - 274s - 701ms/step - accuracy: 0.6141 - loss: 1.0732 - val_accuracy: 0.5980 - val_loss: 1.1068
+Epoch 4/150
+391/391 - 274s - 700ms/step - accuracy: 0.6759 - loss: 0.9082 - val_accuracy: 0.6987 - val_loss: 0.8484
+Epoch 5/150
+391/391 - 274s - 700ms/step - accuracy: 0.7312 - loss: 0.7666 - val_accuracy: 0.7504 - val_loss: 0.7199
+Epoch 6/150
+391/391 - 273s - 699ms/step - accuracy: 0.7654 - loss: 0.6750 - val_accuracy: 0.6933 - val_loss: 0.8703
+Epoch 7/150
+391/391 - 276s - 706ms/step - accuracy: 0.7849 - loss: 0.6159 - val_accuracy: 0.7841 - val_loss: 0.6402
+Epoch 8/150
+391/391 - 279s - 713ms/step - accuracy: 0.8037 - loss: 0.5611 - val_accuracy: 0.7425 - val_loss: 0.7812
+Epoch 9/150
+391/391 - 276s - 705ms/step - accuracy: 0.8228 - loss: 0.5172 - val_accuracy: 0.7585 - val_loss: 0.7564
+Epoch 10/150
+391/391 - 276s - 706ms/step - accuracy: 0.8333 - loss: 0.4848 - val_accuracy: 0.8057 - val_loss: 0.5901
+Epoch 11/150
+391/391 - 275s - 704ms/step - accuracy: 0.8436 - loss: 0.4546 - val_accuracy: 0.8065 - val_loss: 0.6019
+Epoch 12/150
+391/391 - 276s - 705ms/step - accuracy: 0.8507 - loss: 0.4304 - val_accuracy: 0.8395 - val_loss: 0.4887
+Epoch 13/150
+391/391 - 274s - 702ms/step - accuracy: 0.8587 - loss: 0.4069 - val_accuracy: 0.8271 - val_loss: 0.5346
+Epoch 14/150
+391/391 - 277s - 708ms/step - accuracy: 0.8634 - loss: 0.3882 - val_accuracy: 0.8537 - val_loss: 0.4469
+Epoch 15/150
+391/391 - 275s - 704ms/step - accuracy: 0.8738 - loss: 0.3618 - val_accuracy: 0.8549 - val_loss: 0.4486
+Epoch 16/150
+391/391 - 275s - 704ms/step - accuracy: 0.8757 - loss: 0.3532 - val_accuracy: 0.8586 - val_loss: 0.4157
+Epoch 17/150
+391/391 - 275s - 702ms/step - accuracy: 0.8829 - loss: 0.3379 - val_accuracy: 0.8196 - val_loss: 0.5550
+Epoch 18/150
+391/391 - 275s - 704ms/step - accuracy: 0.8872 - loss: 0.3222 - val_accuracy: 0.8552 - val_loss: 0.4568
+Epoch 19/150
+391/391 - 277s - 708ms/step - accuracy: 0.8927 - loss: 0.3109 - val_accuracy: 0.8362 - val_loss: 0.5196
+Epoch 20/150
+391/391 - 276s - 706ms/step - accuracy: 0.8964 - loss: 0.2999 - val_accuracy: 0.8437 - val_loss: 0.5123
+Epoch 21/150
+391/391 - 277s - 709ms/step - accuracy: 0.8985 - loss: 0.2881 - val_accuracy: 0.8415 - val_loss: 0.5121
+Epoch 22/150
+391/391 - 276s - 706ms/step - accuracy: 0.9032 - loss: 0.2761 - val_accuracy: 0.8449 - val_loss: 0.5249
+Epoch 23/150
+391/391 - 277s - 709ms/step - accuracy: 0.9064 - loss: 0.2703 - val_accuracy: 0.8546 - val_loss: 0.4792
+Epoch 24/150
+391/391 - 275s - 703ms/step - accuracy: 0.9080 - loss: 0.2611 - val_accuracy: 0.8670 - val_loss: 0.4419
+Epoch 25/150
+391/391 - 276s - 706ms/step - accuracy: 0.9116 - loss: 0.2546 - val_accuracy: 0.8384 - val_loss: 0.5697
+Epoch 26/150
+391/391 - 274s - 702ms/step - accuracy: 0.9134 - loss: 0.2443 - val_accuracy: 0.8717 - val_loss: 0.4136
+Epoch 27/150
+391/391 - 276s - 705ms/step - accuracy: 0.9165 - loss: 0.2374 - val_accuracy: 0.8724 - val_loss: 0.4034
+Epoch 28/150
+391/391 - 274s - 702ms/step - accuracy: 0.9209 - loss: 0.2272 - val_accuracy: 0.8816 - val_loss: 0.3765
+Epoch 29/150
+391/391 - 275s - 702ms/step - accuracy: 0.9199 - loss: 0.2297 - val_accuracy: 0.8684 - val_loss: 0.4472
+Epoch 30/150
+391/391 - 274s - 700ms/step - accuracy: 0.9235 - loss: 0.2170 - val_accuracy: 0.8731 - val_loss: 0.4302
+Epoch 31/150
+391/391 - 274s - 702ms/step - accuracy: 0.9258 - loss: 0.2118 - val_accuracy: 0.8805 - val_loss: 0.3836
+Epoch 32/150
+391/391 - 287s - 734ms/step - accuracy: 0.9281 - loss: 0.2057 - val_accuracy: 0.8675 - val_loss: 0.4444
+Epoch 33/150
+391/391 - 301s - 769ms/step - accuracy: 0.9302 - loss: 0.1980 - val_accuracy: 0.8897 - val_loss: 0.3705
+Epoch 34/150
+391/391 - 318s - 814ms/step - accuracy: 0.9293 - loss: 0.1998 - val_accuracy: 0.8813 - val_loss: 0.4022
+Epoch 35/150
+391/391 - 319s - 815ms/step - accuracy: 0.9310 - loss: 0.1964 - val_accuracy: 0.8752 - val_loss: 0.4228
+Epoch 36/150
+391/391 - 317s - 811ms/step - accuracy: 0.9341 - loss: 0.1867 - val_accuracy: 0.8832 - val_loss: 0.3886
+Epoch 37/150
+391/391 - 317s - 809ms/step - accuracy: 0.9356 - loss: 0.1847 - val_accuracy: 0.8892 - val_loss: 0.3712
+Epoch 38/150
+391/391 - 316s - 809ms/step - accuracy: 0.9368 - loss: 0.1797 - val_accuracy: 0.8627 - val_loss: 0.5002
+Epoch 39/150
+391/391 - 319s - 815ms/step - accuracy: 0.9382 - loss: 0.1736 - val_accuracy: 0.8790 - val_loss: 0.4284
+Epoch 40/150
+391/391 - 319s - 816ms/step - accuracy: 0.9394 - loss: 0.1699 - val_accuracy: 0.8621 - val_loss: 0.5750
+Epoch 41/150
+391/391 - 301s - 769ms/step - accuracy: 0.9404 - loss: 0.1694 - val_accuracy: 0.8946 - val_loss: 0.3625
+Epoch 42/150
+391/391 - 288s - 737ms/step - accuracy: 0.9413 - loss: 0.1648 - val_accuracy: 0.8948 - val_loss: 0.3486
+Epoch 43/150
+391/391 - 289s - 738ms/step - accuracy: 0.9435 - loss: 0.1616 - val_accuracy: 0.8797 - val_loss: 0.4176
+Epoch 44/150
+391/391 - 288s - 737ms/step - accuracy: 0.9455 - loss: 0.1542 - val_accuracy: 0.8961 - val_loss: 0.3800
+Epoch 45/150
+391/391 - 288s - 737ms/step - accuracy: 0.9435 - loss: 0.1570 - val_accuracy: 0.8939 - val_loss: 0.3627
+Epoch 46/150
+391/391 - 288s - 737ms/step - accuracy: 0.9465 - loss: 0.1505 - val_accuracy: 0.9021 - val_loss: 0.3505
+Epoch 47/150
+391/391 - 288s - 737ms/step - accuracy: 0.9488 - loss: 0.1445 - val_accuracy: 0.8866 - val_loss: 0.3933
+Epoch 48/150
+391/391 - 288s - 737ms/step - accuracy: 0.9495 - loss: 0.1449 - val_accuracy: 0.8967 - val_loss: 0.3741
+Epoch 49/150
+391/391 - 288s - 737ms/step - accuracy: 0.9483 - loss: 0.1444 - val_accuracy: 0.8941 - val_loss: 0.3680
+Epoch 50/150
+391/391 - 288s - 737ms/step - accuracy: 0.9515 - loss: 0.1387 - val_accuracy: 0.8978 - val_loss: 0.3704
+Epoch 51/150
+391/391 - 288s - 737ms/step - accuracy: 0.9542 - loss: 0.1302 - val_accuracy: 0.8950 - val_loss: 0.4161
+Epoch 52/150
+391/391 - 288s - 737ms/step - accuracy: 0.9520 - loss: 0.1358 - val_accuracy: 0.8960 - val_loss: 0.3871
+Epoch 53/150
+391/391 - 288s - 738ms/step - accuracy: 0.9538 - loss: 0.1300 - val_accuracy: 0.8798 - val_loss: 0.4831
+Epoch 54/150
+391/391 - 289s - 739ms/step - accuracy: 0.9556 - loss: 0.1276 - val_accuracy: 0.9031 - val_loss: 0.3535
+Epoch 55/150
+391/391 - 288s - 737ms/step - accuracy: 0.9572 - loss: 0.1243 - val_accuracy: 0.8937 - val_loss: 0.4202
+Epoch 56/150
+391/391 - 288s - 737ms/step - accuracy: 0.9559 - loss: 0.1236 - val_accuracy: 0.9001 - val_loss: 0.3381
+Epoch 57/150
+391/391 - 288s - 738ms/step - accuracy: 0.9578 - loss: 0.1202 - val_accuracy: 0.8910 - val_loss: 0.4187
+Epoch 58/150
+391/391 - 288s - 737ms/step - accuracy: 0.9593 - loss: 0.1176 - val_accuracy: 0.9063 - val_loss: 0.3490
+Epoch 59/150
+391/391 - 288s - 738ms/step - accuracy: 0.9600 - loss: 0.1151 - val_accuracy: 0.9042 - val_loss: 0.3559
+Epoch 60/150
+391/391 - 289s - 738ms/step - accuracy: 0.9587 - loss: 0.1160 - val_accuracy: 0.9057 - val_loss: 0.3618
+Epoch 61/150
+391/391 - 288s - 738ms/step - accuracy: 0.9597 - loss: 0.1134 - val_accuracy: 0.8845 - val_loss: 0.4769
+Epoch 62/150
+391/391 - 288s - 737ms/step - accuracy: 0.9625 - loss: 0.1062 - val_accuracy: 0.8779 - val_loss: 0.4983
+Epoch 63/150
+391/391 - 288s - 738ms/step - accuracy: 0.9624 - loss: 0.1057 - val_accuracy: 0.9039 - val_loss: 0.3496
+Epoch 64/150
+391/391 - 288s - 737ms/step - accuracy: 0.9636 - loss: 0.1027 - val_accuracy: 0.8986 - val_loss: 0.3965
+Epoch 65/150
+391/391 - 288s - 736ms/step - accuracy: 0.9649 - loss: 0.1005 - val_accuracy: 0.8975 - val_loss: 0.3616
+Epoch 66/150
+391/391 - 288s - 737ms/step - accuracy: 0.9634 - loss: 0.1029 - val_accuracy: 0.8915 - val_loss: 0.4666
+Epoch 67/150
+391/391 - 288s - 737ms/step - accuracy: 0.9651 - loss: 0.0988 - val_accuracy: 0.9022 - val_loss: 0.3649
+Epoch 68/150
+391/391 - 288s - 737ms/step - accuracy: 0.9669 - loss: 0.0933 - val_accuracy: 0.8896 - val_loss: 0.4765
+Epoch 69/150
+391/391 - 288s - 736ms/step - accuracy: 0.9692 - loss: 0.0916 - val_accuracy: 0.9063 - val_loss: 0.3489
+Epoch 70/150
+391/391 - 288s - 737ms/step - accuracy: 0.9669 - loss: 0.0937 - val_accuracy: 0.9043 - val_loss: 0.3763
+Epoch 71/150
+391/391 - 288s - 738ms/step - accuracy: 0.9697 - loss: 0.0884 - val_accuracy: 0.8932 - val_loss: 0.4259
+Epoch 72/150
+391/391 - 288s - 736ms/step - accuracy: 0.9716 - loss: 0.0827 - val_accuracy: 0.8917 - val_loss: 0.4478
+Epoch 73/150
+391/391 - 288s - 737ms/step - accuracy: 0.9688 - loss: 0.0893 - val_accuracy: 0.8843 - val_loss: 0.4713
+Epoch 74/150
+391/391 - 288s - 737ms/step - accuracy: 0.9718 - loss: 0.0822 - val_accuracy: 0.9134 - val_loss: 0.3196
+Epoch 75/150
+391/391 - 288s - 737ms/step - accuracy: 0.9726 - loss: 0.0805 - val_accuracy: 0.9079 - val_loss: 0.3756
+Epoch 76/150
+391/391 - 288s - 737ms/step - accuracy: 0.9726 - loss: 0.0783 - val_accuracy: 0.9075 - val_loss: 0.3610
+Epoch 77/150
+391/391 - 289s - 738ms/step - accuracy: 0.9738 - loss: 0.0750 - val_accuracy: 0.9026 - val_loss: 0.3977
+Epoch 78/150
+391/391 - 288s - 736ms/step - accuracy: 0.9733 - loss: 0.0758 - val_accuracy: 0.9074 - val_loss: 0.3558
+Epoch 79/150
+391/391 - 288s - 737ms/step - accuracy: 0.9738 - loss: 0.0751 - val_accuracy: 0.8984 - val_loss: 0.4206
+Epoch 80/150
+391/391 - 288s - 737ms/step - accuracy: 0.9748 - loss: 0.0719 - val_accuracy: 0.9098 - val_loss: 0.3750
+Epoch 81/150
+391/391 - 288s - 738ms/step - accuracy: 0.9763 - loss: 0.0694 - val_accuracy: 0.9148 - val_loss: 0.3324
+Epoch 82/150
+391/391 - 288s - 738ms/step - accuracy: 0.9761 - loss: 0.0684 - val_accuracy: 0.9159 - val_loss: 0.3190
+Epoch 83/150
+391/391 - 288s - 737ms/step - accuracy: 0.9770 - loss: 0.0669 - val_accuracy: 0.9125 - val_loss: 0.3525
+Epoch 84/150
+391/391 - 289s - 739ms/step - accuracy: 0.9782 - loss: 0.0634 - val_accuracy: 0.9069 - val_loss: 0.3818
+Epoch 85/150
+391/391 - 289s - 738ms/step - accuracy: 0.9784 - loss: 0.0629 - val_accuracy: 0.9140 - val_loss: 0.3607
+Epoch 86/150
+391/391 - 288s - 738ms/step - accuracy: 0.9792 - loss: 0.0605 - val_accuracy: 0.9108 - val_loss: 0.3619
+Epoch 87/150
+391/391 - 288s - 738ms/step - accuracy: 0.9810 - loss: 0.0575 - val_accuracy: 0.9027 - val_loss: 0.3995
+Epoch 88/150
+391/391 - 288s - 737ms/step - accuracy: 0.9806 - loss: 0.0552 - val_accuracy: 0.9027 - val_loss: 0.4028
+Epoch 89/150
+391/391 - 289s - 738ms/step - accuracy: 0.9814 - loss: 0.0555 - val_accuracy: 0.9148 - val_loss: 0.3583
+Epoch 90/150
+391/391 - 289s - 738ms/step - accuracy: 0.9813 - loss: 0.0543 - val_accuracy: 0.9107 - val_loss: 0.3856
+Epoch 91/150
+391/391 - 289s - 738ms/step - accuracy: 0.9821 - loss: 0.0517 - val_accuracy: 0.9156 - val_loss: 0.3499
+Epoch 92/150
+391/391 - 289s - 740ms/step - accuracy: 0.9831 - loss: 0.0494 - val_accuracy: 0.9097 - val_loss: 0.3809
+Epoch 93/150
+391/391 - 288s - 738ms/step - accuracy: 0.9830 - loss: 0.0489 - val_accuracy: 0.9018 - val_loss: 0.4216
+Epoch 94/150
+391/391 - 288s - 736ms/step - accuracy: 0.9851 - loss: 0.0443 - val_accuracy: 0.9078 - val_loss: 0.3818
+Epoch 95/150
+391/391 - 288s - 737ms/step - accuracy: 0.9849 - loss: 0.0449 - val_accuracy: 0.9147 - val_loss: 0.3915
+Epoch 96/150
+391/391 - 288s - 738ms/step - accuracy: 0.9870 - loss: 0.0401 - val_accuracy: 0.9144 - val_loss: 0.3800
+Epoch 97/150
+391/391 - 288s - 738ms/step - accuracy: 0.9870 - loss: 0.0404 - val_accuracy: 0.9205 - val_loss: 0.3292
+Epoch 98/150
+391/391 - 288s - 738ms/step - accuracy: 0.9871 - loss: 0.0387 - val_accuracy: 0.9157 - val_loss: 0.3613
+Epoch 99/150
+391/391 - 288s - 736ms/step - accuracy: 0.9879 - loss: 0.0375 - val_accuracy: 0.9181 - val_loss: 0.3468
+Epoch 100/150
+391/391 - 288s - 738ms/step - accuracy: 0.9871 - loss: 0.0378 - val_accuracy: 0.9122 - val_loss: 0.3722
+Epoch 101/150
+391/391 - 289s - 738ms/step - accuracy: 0.9880 - loss: 0.0362 - val_accuracy: 0.9183 - val_loss: 0.3524
+Epoch 102/150
+391/391 - 288s - 737ms/step - accuracy: 0.9888 - loss: 0.0335 - val_accuracy: 0.9148 - val_loss: 0.3739
+Epoch 103/150
+391/391 - 288s - 737ms/step - accuracy: 0.9887 - loss: 0.0330 - val_accuracy: 0.9197 - val_loss: 0.3383
+Epoch 104/150
+391/391 - 289s - 738ms/step - accuracy: 0.9881 - loss: 0.0342 - val_accuracy: 0.9193 - val_loss: 0.3534
+Epoch 105/150
+391/391 - 288s - 737ms/step - accuracy: 0.9896 - loss: 0.0312 - val_accuracy: 0.9219 - val_loss: 0.3387
+Epoch 106/150
+391/391 - 288s - 737ms/step - accuracy: 0.9910 - loss: 0.0278 - val_accuracy: 0.9197 - val_loss: 0.3421
+Epoch 107/150
+391/391 - 288s - 738ms/step - accuracy: 0.9902 - loss: 0.0294 - val_accuracy: 0.9192 - val_loss: 0.3554
+Epoch 108/150
+391/391 - 288s - 737ms/step - accuracy: 0.9909 - loss: 0.0282 - val_accuracy: 0.9208 - val_loss: 0.3357
+Epoch 109/150
+391/391 - 288s - 737ms/step - accuracy: 0.9918 - loss: 0.0258 - val_accuracy: 0.9239 - val_loss: 0.3258
+Epoch 110/150
+391/391 - 288s - 737ms/step - accuracy: 0.9915 - loss: 0.0258 - val_accuracy: 0.9221 - val_loss: 0.3509
+Epoch 111/150
+391/391 - 288s - 738ms/step - accuracy: 0.9918 - loss: 0.0249 - val_accuracy: 0.9220 - val_loss: 0.3430
+Epoch 112/150
+391/391 - 289s - 738ms/step - accuracy: 0.9920 - loss: 0.0239 - val_accuracy: 0.9246 - val_loss: 0.3410
+Epoch 113/150
+391/391 - 288s - 737ms/step - accuracy: 0.9922 - loss: 0.0237 - val_accuracy: 0.9244 - val_loss: 0.3412
+Epoch 114/150
+391/391 - 288s - 737ms/step - accuracy: 0.9930 - loss: 0.0226 - val_accuracy: 0.9266 - val_loss: 0.3431
+Epoch 115/150
+391/391 - 288s - 737ms/step - accuracy: 0.9930 - loss: 0.0224 - val_accuracy: 0.9235 - val_loss: 0.3420
+Epoch 116/150
+391/391 - 288s - 737ms/step - accuracy: 0.9929 - loss: 0.0214 - val_accuracy: 0.9238 - val_loss: 0.3383
+Epoch 117/150
+391/391 - 288s - 738ms/step - accuracy: 0.9939 - loss: 0.0202 - val_accuracy: 0.9244 - val_loss: 0.3352
+Epoch 118/150
+391/391 - 288s - 738ms/step - accuracy: 0.9938 - loss: 0.0195 - val_accuracy: 0.9268 - val_loss: 0.3253
+Epoch 119/150
+391/391 - 288s - 738ms/step - accuracy: 0.9948 - loss: 0.0175 - val_accuracy: 0.9262 - val_loss: 0.3369
+Epoch 120/150
+391/391 - 288s - 737ms/step - accuracy: 0.9944 - loss: 0.0188 - val_accuracy: 0.9278 - val_loss: 0.3325
+Epoch 121/150
+391/391 - 289s - 738ms/step - accuracy: 0.9947 - loss: 0.0179 - val_accuracy: 0.9250 - val_loss: 0.3393
+Epoch 122/150
+391/391 - 289s - 738ms/step - accuracy: 0.9950 - loss: 0.0171 - val_accuracy: 0.9276 - val_loss: 0.3189
+Epoch 123/150
+391/391 - 288s - 738ms/step - accuracy: 0.9948 - loss: 0.0179 - val_accuracy: 0.9262 - val_loss: 0.3269
+Epoch 124/150
+391/391 - 288s - 737ms/step - accuracy: 0.9954 - loss: 0.0159 - val_accuracy: 0.9275 - val_loss: 0.3250
+Epoch 125/150
+391/391 - 284s - 726ms/step - accuracy: 0.9957 - loss: 0.0156 - val_accuracy: 0.9253 - val_loss: 0.3401
+Epoch 126/150
+391/391 - 284s - 727ms/step - accuracy: 0.9958 - loss: 0.0150 - val_accuracy: 0.9274 - val_loss: 0.3253
+Epoch 127/150
+391/391 - 285s - 729ms/step - accuracy: 0.9955 - loss: 0.0150 - val_accuracy: 0.9240 - val_loss: 0.3440
+Epoch 128/150
+391/391 - 278s - 711ms/step - accuracy: 0.9956 - loss: 0.0149 - val_accuracy: 0.9276 - val_loss: 0.3271
+Epoch 129/150
+391/391 - 275s - 703ms/step - accuracy: 0.9962 - loss: 0.0146 - val_accuracy: 0.9249 - val_loss: 0.3397
+Epoch 130/150
+391/391 - 278s - 712ms/step - accuracy: 0.9957 - loss: 0.0144 - val_accuracy: 0.9275 - val_loss: 0.3270
+Epoch 131/150
+391/391 - 277s - 709ms/step - accuracy: 0.9961 - loss: 0.0142 - val_accuracy: 0.9280 - val_loss: 0.3257
+Epoch 132/150
+391/391 - 276s - 706ms/step - accuracy: 0.9959 - loss: 0.0146 - val_accuracy: 0.9258 - val_loss: 0.3414
+Epoch 133/150
+391/391 - 277s - 710ms/step - accuracy: 0.9961 - loss: 0.0138 - val_accuracy: 0.9257 - val_loss: 0.3372
+Epoch 134/150
+391/391 - 276s - 705ms/step - accuracy: 0.9964 - loss: 0.0135 - val_accuracy: 0.9282 - val_loss: 0.3321
+Epoch 135/150
+391/391 - 276s - 706ms/step - accuracy: 0.9959 - loss: 0.0135 - val_accuracy: 0.9272 - val_loss: 0.3336
+Epoch 136/150
+391/391 - 275s - 704ms/step - accuracy: 0.9966 - loss: 0.0127 - val_accuracy: 0.9271 - val_loss: 0.3289
+Epoch 137/150
+391/391 - 276s - 707ms/step - accuracy: 0.9964 - loss: 0.0126 - val_accuracy: 0.9269 - val_loss: 0.3304
+Epoch 138/150
+391/391 - 276s - 705ms/step - accuracy: 0.9961 - loss: 0.0138 - val_accuracy: 0.9273 - val_loss: 0.3281
+Epoch 139/150

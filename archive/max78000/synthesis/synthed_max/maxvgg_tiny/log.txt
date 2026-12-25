@@ -1,0 +1,15 @@
+ai8xize.py --test-dir synthed_max --prefix maxvgg_tiny --checkpoint-file trained_max/maxvgg_tiny_q8.pth.tar --config-file networks/maxvgg_tiny.yaml --device MAX78000 --compact-data --mexpress --softmax --timer 0 --board-name FTHR_RevA --overwrite
+MAX78000
+
+maxvgg_tiny
+SUMMARY OF OPS
+Hardware: 2,859,648 ops (2,802,304 macc; 53,248 comp; 4,096 add; 0 mul; 0 bitwise)
+  Layer 0: 458,752 ops (442,368 macc; 16,384 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 1: 1,204,224 ops (1,179,648 macc; 24,576 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 2: 1,191,936 ops (1,179,648 macc; 12,288 comp; 0 add; 0 mul; 0 bitwise)
+  Layer 3: 4,736 ops (640 macc; 0 comp; 4,096 add; 0 mul; 0 bitwise)
+
+RESOURCE USAGE
+Weight memory: 24,112 bytes out of 442,368 bytes total (5.5%)
+Bias memory:   122 bytes out of 2,048 bytes total (6.0%)
+

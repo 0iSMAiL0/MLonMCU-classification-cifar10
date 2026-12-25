@@ -1,0 +1,50 @@
+---
+# MAX78000 network description for maxvgg_tiny (latency-first model).
+# This is the "placement + config" the synthesizer consumes: for each layer it says
+# which of the 64 processors hold the input channels (`processors` bitmask), where in
+# the 512 KB data memory the output goes (`out_offset`, ping-ponged to double-buffer),
+# the operation/kernel/pad/activation, and any in-flight pooling.
+arch: maxvgg_tiny
+dataset: CIFAR-10
+
+layers:
+  # L1: conv 3x3, 3 -> 16, ReLU. Input is HWC (3 channels on processors 0-2).
+  - out_offset: 0x2000
+    processors: 0x0000000000000007      # input channels 0,1,2
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+    data_format: HWC
+
+  # L2: in-flight maxpool 2x2/s2 (32x32 -> 16x16), then conv 3x3, 16 -> 32, ReLU.
+  - max_pool: 2
+    pool_stride: 2
+    out_offset: 0x0000
+    processors: 0x000000000000ffff      # 16 input channels
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+
+  # L3: in-flight maxpool 2x2/s2 (16x16 -> 8x8), then conv 3x3, 32 -> 64, ReLU.
+  - max_pool: 2
+    pool_stride: 2
+    out_offset: 0x2000
+    processors: 0x00000000ffffffff      # 32 input channels
+    operation: conv2d
+    kernel_size: 3x3
+    pad: 1
+    activate: ReLU
+
+  # L4 (classifier): global avg-pool 8x8 (8x8 -> 1x1), then 1x1 conv 64 -> 10.
+  # output_width: 32 keeps the 10 logits as 32-bit accumulators (no 8-bit clamp) for argmax.
+  - avg_pool: 8
+    pool_stride: 8
+    out_offset: 0x0000
+    processors: 0xffffffffffffffff      # 64 input channels
+    operation: conv2d
+    kernel_size: 1x1
+    pad: 0
+    output_width: 32
+    activate: None

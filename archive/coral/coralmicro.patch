@@ -1,0 +1,27 @@
+diff --git a/examples/CMakeLists.txt b/examples/CMakeLists.txt
+index b38357ae..78501e26 100644
+--- a/examples/CMakeLists.txt
++++ b/examples/CMakeLists.txt
+@@ -25,6 +25,9 @@ add_subdirectory(camera_triggered)
+ add_subdirectory(classify_audio)
+ add_subdirectory(classify_images)
+ add_subdirectory(classify_images_file)
++add_subdirectory(classify_cifar_file)
++add_subdirectory(classify_cifar_eval)
++add_subdirectory(classify_cifar_cam)
+ add_subdirectory(classify_speech)
+ add_subdirectory(console_read_write)
+ add_subdirectory(curl)
+diff --git a/examples/detect_faces/detect_faces.cc b/examples/detect_faces/detect_faces.cc
+index 260b0571..03fe0b92 100644
+--- a/examples/detect_faces/detect_faces.cc
++++ b/examples/detect_faces/detect_faces.cc
+@@ -93,7 +93,7 @@ STATIC_TENSOR_ARENA_IN_SDRAM(tensor_arena, kTensorArenaSize);
+   while (true) {
+     CameraFrameFormat fmt{CameraFormat::kRgb,
+                           CameraFilterMethod::kBilinear,
+-                          CameraRotation::k270,
++                          CameraRotation::k0,
+                           model_width,
+                           model_height,
+                           false,

@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-06-03T01:40:30",
+  "name": "F5_KD_vgg_from_coral",
+  "family": "distill",
+  "n_params": 289649,
+  "weight_kb_8bit": 281.1,
+  "weight_kb_4bit": 140.6,
+  "peak_act_kb": 64.0,
+  "total_mmac": 38.63,
+  "epochs": 200,
+  "test_acc_float": 0.9029,
+  "test_acc_int8": 0.9001,
+  "max78000_fit": true,
+  "tflite_kb": 301.1,
+  "notes": "KD from F4_coral_mobilenet alpha=0.3 T=4.0",
+  "issues": [],
+  "extra": {
+    "train_time_s": 8789.3
+  }
+}

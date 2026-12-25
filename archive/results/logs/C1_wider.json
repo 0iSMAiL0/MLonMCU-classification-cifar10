@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-06-02T11:21:59",
+  "name": "C1_wider",
+  "family": "vgg",
+  "n_params": 374737,
+  "weight_kb_8bit": 364.2,
+  "weight_kb_4bit": 182.1,
+  "peak_act_kb": 128.0,
+  "total_mmac": 39.52,
+  "epochs": 35,
+  "test_acc_float": 0.8121,
+  "test_acc_int8": 0.809,
+  "max78000_fit": true,
+  "tflite_kb": 382.0,
+  "notes": "wider stages",
+  "issues": [],
+  "extra": {
+    "train_time_s": 1544.8,
+    "cfg": {
+      "name": "C1_wider",
+      "family": "vgg",
+      "phase": "C",
+      "epochs": 35,
+      "notes": "wider stages",
+      "augment": true,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          64,
+          128,
+          256
+        ],
+        "blocks": 1,
+        "use_bn": true,
+        "dropout": 0.2,
+        "name": "C1_wider",
+        "head": "gap"
+      }
+    },
+    "best_val_acc": 0.8123999834060669,
+    "final_val_acc": 0.8120999932289124
+  }
+}

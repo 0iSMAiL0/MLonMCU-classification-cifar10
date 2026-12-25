@@ -1,0 +1,65 @@
+{
+  "F4_coral_mobilenet": {
+    "params": 142218,
+    "mmac": 21.31,
+    "float_acc": 0.9082,
+    "int8_acc": 0.9076,
+    "tflite_kb": 188.0
+  },
+  "F6_coral_big": {
+    "params": 1150666,
+    "mmac": 152.77,
+    "float_acc": 0.9298,
+    "int8_acc": 0.9291,
+    "tflite_kb": 1150.6
+  },
+  "F4_big": {
+    "params": 512362,
+    "mmac": 75.98,
+    "float_acc": 0.9072,
+    "int8_acc": 0.9069,
+    "tflite_kb": 603.2
+  },
+  "F4_small": {
+    "params": 14442,
+    "mmac": 2.27,
+    "float_acc": 0.8114,
+    "int8_acc": 0.8128,
+    "tflite_kb": 29.1
+  },
+  "common_vgg": {
+    "params": 289642,
+    "mmac": 38.63,
+    "float_acc": 0.906,
+    "int8_acc": 0.906,
+    "tflite_kb": 299.2
+  },
+  "fast_vgg": {
+    "params": 95210,
+    "mmac": 10.32,
+    "float_acc": 0.8335,
+    "int8_acc": 0.8351,
+    "tflite_kb": 102.4
+  },
+  "KD1_F4small_from_F4big": {
+    "params": 14442,
+    "mmac": 2.27,
+    "float_acc": 0.8199,
+    "int8_acc": 0.8181,
+    "tflite_kb": 29.1
+  },
+  "KD2_fast_from_F6": {
+    "params": 95210,
+    "mmac": 10.32,
+    "float_acc": 0.8435,
+    "int8_acc": 0.8426,
+    "tflite_kb": 102.4
+  },
+  "tiny_vgg": {
+    "params": 24570,
+    "mmac": 2.8,
+    "float_acc": 0.7575,
+    "int8_acc": 0.7573,
+    "tflite_kb": 31.3
+  }
+}

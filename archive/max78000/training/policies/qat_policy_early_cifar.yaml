@@ -1,0 +1,7 @@
+---
+# Earlier 8-bit QAT (epoch 150 instead of 210) -> ~150 QAT epochs at a higher LR,
+# to better recover the accuracy that small/quant-sensitive models lose at 8-bit.
+start_epoch: 150
+weight_bits: 8
+shift_quantile: 0.995
+outlier_removal_z_score: 2

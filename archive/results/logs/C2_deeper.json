@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-06-02T11:45:59",
+  "name": "C2_deeper",
+  "family": "vgg",
+  "n_params": 289649,
+  "weight_kb_8bit": 281.1,
+  "weight_kb_4bit": 140.6,
+  "peak_act_kb": 64.0,
+  "total_mmac": 38.63,
+  "epochs": 35,
+  "test_acc_float": 0.863,
+  "test_acc_int8": 0.8617,
+  "max78000_fit": true,
+  "tflite_kb": 301.1,
+  "notes": "2 conv layers per stage (deeper)",
+  "issues": [],
+  "extra": {
+    "train_time_s": 1430.1,
+    "cfg": {
+      "name": "C2_deeper",
+      "family": "vgg",
+      "phase": "C",
+      "epochs": 35,
+      "notes": "2 conv layers per stage (deeper)",
+      "augment": true,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          32,
+          64,
+          128
+        ],
+        "blocks": 2,
+        "use_bn": true,
+        "dropout": 0.3,
+        "name": "C2_deeper",
+        "head": "gap"
+      }
+    },
+    "best_val_acc": 0.8634999990463257,
+    "final_val_acc": 0.8629999756813049
+  }
+}

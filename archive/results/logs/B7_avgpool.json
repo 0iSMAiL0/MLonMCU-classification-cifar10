@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-06-02T10:56:05",
+  "name": "B7_avgpool",
+  "family": "vgg",
+  "n_params": 95217,
+  "weight_kb_8bit": 92.1,
+  "weight_kb_4bit": 46.1,
+  "peak_act_kb": 64.0,
+  "total_mmac": 10.32,
+  "epochs": 35,
+  "test_acc_float": 0.7517,
+  "test_acc_int8": 0.7536,
+  "max78000_fit": true,
+  "tflite_kb": 103.8,
+  "notes": "average pooling vs max pooling",
+  "issues": [],
+  "extra": {
+    "train_time_s": 534.5,
+    "cfg": {
+      "name": "B7_avgpool",
+      "family": "vgg",
+      "phase": "B",
+      "epochs": 35,
+      "notes": "average pooling vs max pooling",
+      "augment": true,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          32,
+          64,
+          128
+        ],
+        "use_bn": true,
+        "dropout": 0.2,
+        "pool": "avg",
+        "name": "B7_avgpool",
+        "blocks": 1,
+        "head": "gap"
+      }
+    },
+    "best_val_acc": 0.7516999840736389,
+    "final_val_acc": 0.7516999840736389
+  }
+}

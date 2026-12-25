@@ -1,0 +1,23 @@
+{
+  "model": "separable_medium (F4_coral_mobilenet)",
+  "board": "Coral Dev Board Micro (Edge TPU)",
+  "app": "classify_cifar_cam, best-of-5, 6 samples",
+  "note": "Per-stage sensor-to-result breakdown. 'acquire' is GetFrame(block=true) which loops until a fresh sensor frame arrives -> it is FRAME-PERIOD (sensor cadence) latency, ~24.4ms, NOT compute. This caps acquisition-bound rate at ~41 fps. preproc = 256x3 standardization LUT over 3072 bytes. infer = TPU Invoke() only (the number quoted elsewhere).",
+  "per_frame_us": {
+    "acquire_mean": 24389,
+    "preproc_mean": 78,
+    "infer_mean": 1702,
+    "total_mean": 26165
+  },
+  "samples_acquire_us": [24422, 24365, 24394, 24379, 24388, 24366],
+  "samples_infer_us": [1709, 1686, 1716, 1680, 1725, 1696],
+  "preproc_us": 78,
+  "implications": {
+    "acquisition_bound_fps": 41,
+    "full_pipeline_fps_sequential": 38,
+    "acquire_pct": 93.2,
+    "preproc_pct": 0.3,
+    "infer_pct": 6.5,
+    "standardization_cost_is_negligible": true
+  }
+}

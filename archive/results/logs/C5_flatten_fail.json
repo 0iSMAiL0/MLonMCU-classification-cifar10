@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-06-02T13:23:35",
+  "name": "C5_flatten_fail",
+  "family": "vgg",
+  "n_params": 114417,
+  "weight_kb_8bit": 110.9,
+  "weight_kb_4bit": 55.4,
+  "peak_act_kb": 64.0,
+  "total_mmac": 10.34,
+  "epochs": 35,
+  "test_acc_float": 0.7789,
+  "test_acc_int8": 0.7762,
+  "max78000_fit": false,
+  "tflite_kb": 123.5,
+  "notes": "flatten head: 4x4x128=2048 inputs => DEMONSTRATES MAX78000 FC violation",
+  "issues": [
+    "dense_14: FC input 2048>1024 (MAX78000)"
+  ],
+  "extra": {
+    "train_time_s": 565.1,
+    "cfg": {
+      "name": "C5_flatten_fail",
+      "family": "vgg",
+      "phase": "C",
+      "epochs": 35,
+      "notes": "flatten head: 4x4x128=2048 inputs => DEMONSTRATES MAX78000 FC violation",
+      "augment": true,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          32,
+          64,
+          128
+        ],
+        "head": "flatten",
+        "use_bn": true,
+        "dropout": 0.3,
+        "name": "C5_flatten_fail",
+        "blocks": 1
+      }
+    },
+    "best_val_acc": 0.7799000144004822,
+    "final_val_acc": 0.7789000272750854
+  }
+}

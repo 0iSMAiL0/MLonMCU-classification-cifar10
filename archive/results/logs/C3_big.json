@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-06-02T13:05:38",
+  "name": "C3_big",
+  "family": "vgg",
+  "n_params": 1150673,
+  "weight_kb_8bit": 1120.2,
+  "weight_kb_4bit": 560.1,
+  "peak_act_kb": 128.0,
+  "total_mmac": 152.77,
+  "epochs": 35,
+  "test_acc_float": 0.9005,
+  "test_acc_int8": 0.902,
+  "max78000_fit": false,
+  "tflite_kb": 1152.3,
+  "notes": "wide+deep, approaches MAX78000 weight budget",
+  "issues": [
+    "weights 1120KB@8b > budget"
+  ],
+  "extra": {
+    "train_time_s": 4753.8,
+    "cfg": {
+      "name": "C3_big",
+      "family": "vgg",
+      "phase": "C",
+      "epochs": 35,
+      "notes": "wide+deep, approaches MAX78000 weight budget",
+      "augment": true,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "lr_schedule": "cosine",
+      "weight_bits": 8,
+      "arch": {
+        "widths": [
+          64,
+          128,
+          256
+        ],
+        "blocks": 2,
+        "use_bn": true,
+        "dropout": 0.3,
+        "name": "C3_big",
+        "head": "gap"
+      }
+    },
+    "best_val_acc": 0.9014999866485596,
+    "final_val_acc": 0.9004999995231628
+  }
+}

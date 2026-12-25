@@ -1,0 +1,13 @@
+WARNING: Cannot run "yamllint" linter to check networks/maxvgg_common.yaml
+WARNING: All bias values for `classifier.op.bias` are zero.
+Arranging weights... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+Storing weights...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+WARNING: Layer 6: All bias values are zero. Ignoring the input.
+Creating network...  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+Configuring device: MAX78000
+Reading networks/maxvgg_common.yaml to configure network...
+WARNING: Cannot run "yamllint" linter to check networks/maxvgg_common.yaml
+Reading trained_max/maxvgg_common_4bit_q4.pth.tar to configure network weights...
+WARNING: All bias values for `classifier.op.bias` are zero.
+Configuring data set: CIFAR-10.
+maxvgg_common_4bit...

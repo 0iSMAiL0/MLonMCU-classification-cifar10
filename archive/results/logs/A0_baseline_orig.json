@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-06-02T03:09:19",
+  "name": "A0_baseline_orig",
+  "family": "baseline",
+  "n_params": 546001,
+  "weight_kb_8bit": 532.3,
+  "weight_kb_4bit": 266.2,
+  "peak_act_kb": 64.0,
+  "total_mmac": 6.13,
+  "epochs": 35,
+  "test_acc_float": 0.7788,
+  "test_acc_int8": 0.7712,
+  "max78000_fit": false,
+  "tflite_kb": 546.0,
+  "notes": "user's original arch (aug removed from graph); Flatten->Dense(128) has 4096 inputs => FAILS MAX78000 FC<=1024",
+  "issues": [
+    "dense: FC input 4096>1024 (MAX78000)",
+    "weights 532KB@8b > budget"
+  ],
+  "extra": {
+    "train_time_s": 463.6,
+    "cfg": {
+      "name": "A0_baseline_orig",
+      "family": "baseline",
+      "phase": "A",
+      "epochs": 35,
+      "augment": true,
+      "notes": "user's original arch (aug removed from graph); Flatten->Dense(128) has 4096 inputs => FAILS MAX78000 FC<=1024"
+    },
+    "best_val_acc": 0.7800999879837036,
+    "final_val_acc": 0.7788000106811523
+  }
+}

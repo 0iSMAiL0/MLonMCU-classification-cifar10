@@ -1,0 +1,7 @@
+---
+# Smoke-test QAT policy: engage 8-bit QAT immediately (epoch 1) so a 2-3 epoch run
+# actually exercises the quantization path. NOT for real training (use late QAT for that).
+start_epoch: 1
+weight_bits: 8
+shift_quantile: 0.995
+outlier_removal_z_score: 2
