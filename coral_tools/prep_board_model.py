@@ -37,7 +37,10 @@ def main():
                     help="model trained without standardization (coral_out_raw)")
     args = ap.parse_args()
 
+    # Freshly trained models first, then the ones shipped in this repo.
     tfl_dir = HERE.parent / ("coral_out_raw" if args.raw else "coral_out") / "tflite"
+    if not args.raw and not tfl_dir.exists():
+        tfl_dir = HERE.parent / "models" / "coral" / "tflite"
     int8 = tfl_dir / f"{args.name}_int8.tflite"
     edgetpu = tfl_dir / f"{args.name}_int8_edgetpu.tflite"
     for p in (int8, edgetpu):

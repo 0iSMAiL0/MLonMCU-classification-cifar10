@@ -17,13 +17,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = pathlib.Path(__file__).resolve().parent
-OUT = HERE / "plots"; OUT.mkdir(exist_ok=True)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+OUT = RESULTS / "plots"; OUT.mkdir(exist_ok=True)
 PLAIN_C, SEP_C, MAX_C = "#1b6ca8", "#d1495b", "#edae49"
 
 
 def load():
-    return list(csv.DictReader(open(HERE / "MODEL_SUMMARY.csv")))
+    return list(csv.DictReader(open(RESULTS / "model_summary.csv")))
 
 
 def plot_cross_board(rows):

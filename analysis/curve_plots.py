@@ -9,7 +9,7 @@ Figures -> ./plots/ :
   curves_kd_fast          fast no-KD vs KD                   (Coral)
 
 Coral history CSVs: accuracy,val_accuracy in [0,1].
-MAX curve CSVs (presentation/data/curve_*.csv): train_top1,val_top1 in %.
+MAX curve CSVs (docs/data/curve_*.csv): train_top1,val_top1 in %.
 """
 import csv
 import pathlib
@@ -18,10 +18,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = pathlib.Path(__file__).resolve().parent
-HIST = HERE / "RESULT_COPIED_FROM_COLAB" / "history"
-MAXDATA = HERE.parent / "presentation" / "data"
-OUT = HERE / "plots"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+HIST = RESULTS / "training_history"
+MAXDATA = ROOT / "docs" / "data"
+OUT = RESULTS / "plots"
 OUT.mkdir(exist_ok=True)
 
 # distinct, color-blind-friendly palette (one per net within a figure)

@@ -1,5 +1,5 @@
 """
-build_summary.py — (re)build MODEL_SUMMARY.csv: the per-model metrics table.
+build_summary.py — (re)build results/model_summary.csv: the per-model metrics table.
 
 This is the single source for MMAC / latency / throughput / MACs-cycle / energy.
 
@@ -17,16 +17,19 @@ MAC COUNTS:
   MAX   = ai8x SYNTHESIZER log ('Hardware: N macc') — same architectural count.
 
 ENERGY = datasheet-power estimate (NOT measured; no power rail on either board):
-  Coral ~2 W, MAX78000 CNN ~30 mW. See final_models/ENERGY_ESTIMATES.md.
+  Coral ~2 W, MAX78000 CNN ~30 mW. See docs/ENERGY_ESTIMATES.md.
 """
 import csv
 import json
 import pathlib
+import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "training"))
 from model_registry import CORAL_RENAME, FAMILY, MAIN_CORAL
 
-HERE = pathlib.Path(__file__).resolve().parent
-META = json.loads((HERE.parent / "coral_out" / "results.json").read_text())
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+META = json.loads((ROOT / "models" / "coral" / "results.json").read_text())
 REV = {v: k for k, v in CORAL_RENAME.items()}
 
 P_TPU_W, P_CNN_W = 2.0, 0.030
@@ -53,7 +56,7 @@ def main():
     rows = []
     for disp in MAIN_CORAL:
         ok = REV[disp]; m = META[ok]
-        b = json.loads((HERE / "board_results" / f"{ok}.json").read_text())
+        b = json.loads((RESULTS / "coral_board" / f"{ok}.json").read_text())
         rows.append(row(disp, FAMILY[disp], m["params"], int(m["mmac"] * 1e6),
                         m["tflite_kb"], m["float_acc"], m["int8_acc"],
                         b["accuracy"], b["latency_best_us"], P_TPU_W, CLK_TPU, "Coral"))
@@ -64,11 +67,11 @@ def main():
     cols = ["model", "board", "family", "params", "mmac", "size_kb",
             "host_float", "host_int8", "board_acc", "lat_best_us", "inf_per_s",
             "gmac_s", "macs_per_cycle", "energy_mj", "macs_per_uj"]
-    with open(HERE / "MODEL_SUMMARY.csv", "w", newline="") as f:
+    with open(RESULTS / "model_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols); w.writeheader()
         for r in rows:
             w.writerow(r)
-    print("wrote MODEL_SUMMARY.csv (Coral 250 MHz / MAX 50 MHz)")
+    print("wrote results/model_summary.csv (Coral 250 MHz / MAX 50 MHz)")
 
 
 if __name__ == "__main__":

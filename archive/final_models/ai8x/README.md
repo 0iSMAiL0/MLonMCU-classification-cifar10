@@ -8,7 +8,7 @@ QAT-train them. The *architecture* is identical to the TF version; only the fram
 ## Environment (provisioned separately from the TF venv)
 - ai8x requires **Python 3.11** + **PyTorch 2.3** (CUDA 12.1, or CPU). Our RTX 5060 isn't usable
   in Ubuntu, so this runs **CPU-only** (slower, but fine for these small CIFAR nets).
-- Python 3.11 is provided via `uv` (no sudo). Toolchain repos cloned to `~/MA2/MLonMCU/`:
+- Python 3.11 is provided via `uv` (no sudo). Toolchain repos cloned to one folder:
   - `ai8x-training/`  (modeling + QAT training)
   - `ai8x-synthesis/` (quantization + C-code generation)
 - Each repo gets its own `.venv` (Python 3.11) per the official install.

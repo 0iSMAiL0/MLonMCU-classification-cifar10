@@ -13,7 +13,7 @@ import tf_keras as keras
 import tensorflow_model_optimization as tfmot
 
 L = keras.layers
-OUT = pathlib.Path("/home/ismail/MA2/MLonMCU/PROJECT/results/coral"); OUT.mkdir(parents=True, exist_ok=True)
+OUT = pathlib.Path(__file__).resolve().parent.parent / "results" / "coral"; OUT.mkdir(parents=True, exist_ok=True)
 
 (xtr, ytr), (xte, yte) = keras.datasets.cifar10.load_data()
 xtr = xtr.astype("float32") / 255.0; xte = xte.astype("float32") / 255.0

@@ -8,27 +8,30 @@ board, using the display names from model_registry.py:
 KD and other models go to ./plots_extra/ via coral_plots_extra (not here).
 
 Reads:
-  board_results/<oldkey>.json       (measured Coral board acc + latency)
-  ../coral_out/results.json          (model metadata: params, MMAC, host int8)
-  RESULT_COPIED_FROM_COLAB/history/  (training curves)
+  results/coral_board/<oldkey>.json (measured Coral board acc + latency)
+  models/coral/results.json          (model metadata: params, MMAC, host int8)
+  results/training_history/          (training curves)
 Sources for MMAC/OPs/latency are documented in model_registry.py.
 """
 import csv
 import json
 import pathlib
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "training"))
 from model_registry import (CORAL_RENAME, FAMILY, MAIN_CORAL, MAX_MEASURED,
                             MAX_TO_DISPLAY)
 
-HERE = pathlib.Path(__file__).resolve().parent
-BOARD = HERE / "board_results"
-META = json.loads((HERE.parent / "coral_out" / "results.json").read_text())
-HIST = HERE / "RESULT_COPIED_FROM_COLAB" / "history"
-OUT = HERE / "plots"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+BOARD = RESULTS / "coral_board"
+META = json.loads((ROOT / "models" / "coral" / "results.json").read_text())
+HIST = RESULTS / "training_history"
+OUT = RESULTS / "plots"
 OUT.mkdir(exist_ok=True)
 
 SEP_COLOR, PLAIN_COLOR = "#d1495b", "#1b6ca8"

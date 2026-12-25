@@ -6,7 +6,7 @@ Paste/redirect the board's serial REPORT (the block with accuracy/latency/
 per-class/CONF rows) into a text file, then:
 
   python parse_board_report.py <name> report.txt
-  # -> board_results/<name>.json
+  # -> results/coral_board/<name>.json
 
 Collects accuracy, latency (best/avg/worst), per-class acc, and the 10x10
 confusion matrix from the CONF,... rows.
@@ -52,7 +52,7 @@ def main():
         "per_class_acc": per_class,
         "confusion": conf if len(conf) == 10 else None,
     }
-    dst = pathlib.Path(__file__).resolve().parent / "board_results" / f"{name}.json"
+    dst = pathlib.Path(__file__).resolve().parent.parent / "results" / "coral_board" / f"{name}.json"
     dst.parent.mkdir(exist_ok=True)
     dst.write_text(json.dumps(out, indent=2))
     print(f"wrote {dst}: acc={out['accuracy']}  best={out['latency_best_us']}us")

@@ -10,25 +10,28 @@ Outputs to ./plots/ :
   5. confusion_<model>       — big, separable_medium, tiny, fast, separable_small
   6. energy_bar / macs_per_uj — energy + efficiency (datasheet estimate)
 
-Data: board_results/*.json, ../coral_out/results.json, history CSVs,
-MODEL_SUMMARY.csv, MAX from model_registry/MAX measured.
+Data: results/coral_board/*.json, models/coral/results.json, history CSVs,
+results/model_summary.csv, MAX from model_registry/MAX measured.
 """
 import csv
 import json
 import pathlib
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "training"))
 from model_registry import CORAL_RENAME, FAMILY, MAIN_CORAL
 
-HERE = pathlib.Path(__file__).resolve().parent
-BOARD = HERE / "board_results"
-META = json.loads((HERE.parent / "coral_out" / "results.json").read_text())
-HIST = HERE / "RESULT_COPIED_FROM_COLAB" / "history"
-OUT = HERE / "plots"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+BOARD = RESULTS / "coral_board"
+META = json.loads((ROOT / "models" / "coral" / "results.json").read_text())
+HIST = RESULTS / "training_history"
+OUT = RESULTS / "plots"
 OUT.mkdir(exist_ok=True)
 REV = {v: k for k, v in CORAL_RENAME.items()}
 
@@ -36,7 +39,7 @@ CLASSES = ["airplane", "automobile", "bird", "cat", "deer",
            "dog", "frog", "horse", "ship", "truck"]
 SEP_C, PLAIN_C, MAX_C = "#d1495b", "#1b6ca8", "#edae49"
 
-# MAX measured (final_models/MAX78000_MEASURED.md + board_eval)
+# MAX measured (docs/04_measured_latency.md + results/max78000_board)
 MAX = {  # net: (mmac, lat_us, board_acc)
     "tiny": (2.80, 673, 0.7652),
     "fast": (10.32, 1248, 0.8216),
@@ -180,7 +183,7 @@ def plot_confusion(disp, rows):
 
 # ---------------------------------------------------------------- 6. energy
 def plot_energy():
-    rows = list(csv.DictReader(open(HERE / "MODEL_SUMMARY.csv")))
+    rows = list(csv.DictReader(open(RESULTS / "model_summary.csv")))
     coral = [r for r in rows if r["board"] == "Coral"]
     names = [r["model"] for r in coral]
     energy = [float(r["energy_mj"]) for r in coral]

@@ -6,7 +6,7 @@ Columns: model, board, MMAC, size(KB), accuracy(%), latency(us), throughput
 (inf/s, GMAC/s), MACs/cycle, energy(uJ/inf), efficiency(MACs/uJ).
 
 Energy = datasheet-power estimate (Coral ~2W, MAX78000 CNN ~30mW) x measured
-latency — see final_models/ENERGY_ESTIMATES.md. Latency/MACs/throughput measured.
+latency — see docs/ENERGY_ESTIMATES.md. Latency/MACs/throughput measured.
 """
 import csv
 import pathlib
@@ -15,8 +15,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = pathlib.Path(__file__).resolve().parent
-OUT = HERE / "plots"; OUT.mkdir(exist_ok=True)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+OUT = RESULTS / "plots"; OUT.mkdir(exist_ok=True)
 
 ORDER = ["tiny", "fast", "big", "large",
          "separable_small", "separable_medium", "separable_large",
@@ -24,7 +25,7 @@ ORDER = ["tiny", "fast", "big", "large",
 
 
 def load():
-    rows = {r["model"]: r for r in csv.DictReader(open(HERE / "MODEL_SUMMARY.csv"))}
+    rows = {r["model"]: r for r in csv.DictReader(open(RESULTS / "model_summary.csv"))}
     return [rows[m] for m in ORDER if m in rows]
 
 
@@ -83,7 +84,7 @@ def main():
     print("  plots/backup_all_results.png")
 
     # clean ordered CSV (µJ/inf added)
-    out = HERE / "ALL_RESULTS_BACKUP.csv"
+    out = RESULTS / "all_results.csv"
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["model", "board", "family", "params", "MMAC", "size_KB",

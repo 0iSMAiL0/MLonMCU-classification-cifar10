@@ -7,7 +7,7 @@ and how much the accelerator helps compared with the CPU next to it.
 
 Course project, Machine Learning on Microcontrollers, ETH Zürich, Spring 2026.
 
-![Accuracy against latency for all models on both boards](archive/coral/plots/acc_vs_latency_bubble.png)
+![Accuracy against latency for all models on both boards](results/plots/acc_vs_latency_bubble.png)
 
 ## Results
 
@@ -48,19 +48,25 @@ Both boards also have a live camera demo.
 ## Layout
 
 ```
-training/         Model definitions and training for Coral (TensorFlow/Keras)
+training/         Models and training: Coral (TensorFlow/Keras), MAX78000 in training/max78000/
 coral_tools/      PC-side tools: prepare images and models, run and parse evaluations
 deploy_coral/     C++ apps for the Coral board: batch test, UART test, live camera
-deploy_max78000/  C apps for the MAX78000: UART test, CPU-only inference, live camera
+deploy_max78000/  C apps for the MAX78000, and the synthesized networks in synthesis/
 max_tools/        PC-side UART test for the MAX78000
-analysis/         Plotting scripts
-archive/          Trained models, raw measurements, plots and working notes
+models/           Trained and quantized models for both boards
+results/          Board measurements, training curves, summary tables and plots
+analysis/         Scripts that turn results/ into the plots
+docs/             The longer write-up, with its own figures
+archive/          Early experiments on the PC, before choosing the final models
 ```
 
 Start with `training/coral_models.py` for the architectures and
-`archive/presentation/` for the longer write-up.
+[`docs/`](docs) for the longer write-up.
 
 ## Reproduce
+
+The plots only need Python with `numpy` and `matplotlib`, for example
+`python analysis/presentation_plots.py`. The rest needs the boards and their SDKs:
 
 1. **Train for Coral:**
    `python training/coral_train_colab.py --models all --epochs 150 --out coral_out`.
@@ -70,11 +76,12 @@ Start with `training/coral_models.py` for the architectures and
    coralmicro SDK.
 3. **Deploy to the MAX78000:** generate a project with ai8x-synthesis, replace its
    `main.c` with one from `deploy_max78000/`, then build and flash with the MaximSDK.
-   The projects I generated are in `archive/max78000/synthesis/`.
+   The projects I generated are in `deploy_max78000/synthesis/`.
 4. **Measure:** `coral_tools/run_coral_eval.py` for Coral,
-   `max_tools/run_board_eval.py` for the MAX78000.
+   `max_tools/run_board_eval.py --data <CIFAR-10 folder>` for the MAX78000.
 
-Some scripts in `archive/` still contain paths from my own machine.
+The MAX78000 shell scripts look for the toolchains in your home folder. To use another
+place, set `MAXIM_PATH`, `AI8X_TRAINING` or `AI8X_SYNTHESIS`.
 
 ## External tools
 

@@ -1,7 +1,7 @@
 /*******************************************************************************
  * maxvgg_*_eval : UART-streamed CIFAR-10 evaluation harness.
  *
- * Pairs with board_eval/run_board_eval.py on the host. The host streams real
+ * Pairs with max_tools/run_board_eval.py on the host. The host streams real
  * CIFAR-10 *test* images (encoded exactly as the model was trained/synthesized:
  * 1024 little-endian words 0x00bbggrr); this firmware classifies each on the CNN
  * accelerator and replies with the predicted class + measured inference time.

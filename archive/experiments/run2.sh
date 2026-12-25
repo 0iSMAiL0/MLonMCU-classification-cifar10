@@ -2,7 +2,7 @@
 # Run 2 ("finalists"): long SGD+cosine+weight-decay training, 45k/5k/10k split.
 # Ordered MAX-first so the priority results land even if the run is cut short.
 # Not `set -e`: a failure in one stage must not skip the rest.
-cd /home/ismail/MA2/MLonMCU/PROJECT || exit 1
+cd "$(dirname "$0")/.." || exit 1
 source .venv/bin/activate
 
 echo "############ [run2] STAGE 1: MAX-legal finalists + Coral teacher ############"

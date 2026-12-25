@@ -27,7 +27,7 @@ SOURCES (stated for the slides):
     CNN @ PCLK 50 MHz; accuracy from the UART board_eval harness.
 """
 
-# old coral_out / board_results key  ->  display name
+# old coral_out / coral_board key  ->  display name
 CORAL_RENAME = {
     "tiny_vgg":           "tiny",
     "fast_vgg":           "fast",
@@ -52,7 +52,7 @@ MAIN_CORAL = ["tiny", "fast", "big", "large",
 # KD and any other non-main models -> kept but plotted only in the 'extra' folder
 EXTRA_CORAL_KEYS = ["KD1_F4small_from_F4big", "KD2_fast_from_F6"]
 
-# MAX78000 measured baseline (source: final_models/MAX78000_MEASURED.md).
+# MAX78000 measured baseline (source: docs/04_measured_latency.md).
 # name -> (MMAC, latency_us, bits, note). 'common' is shown at both 4 and 8 bit
 # (identical latency; 4-bit only halves weight memory).
 MAX_MEASURED = {

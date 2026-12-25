@@ -16,7 +16,7 @@ Image preprocessing MUST match the model's input quant (read from the tflite):
 This is the SAME convention verified in classify_cifar_file.
 
 USAGE:
-  python run_coral_eval.py --model ../coral_out/tflite/F4_coral_mobilenet_int8.tflite \
+  python run_coral_eval.py --model ../models/coral/tflite/F4_coral_mobilenet_int8.tflite \
       --n 10000 [--port /dev/ttyACM0] [--out results_F4.json]
   # --port auto-detects the first /dev/ttyACM* if omitted.
 """

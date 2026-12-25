@@ -29,12 +29,13 @@ CLASSES = ["airplane", "automobile", "bird", "cat", "deer",
            "dog", "frog", "horse", "ship", "truck"]
 
 
-def load_cifar_test():
-    """Load the CIFAR-10 test set (10000 imgs) as uint8 HWC [N,32,32,3] + labels."""
-    root = pathlib.Path("/home/ismail/MA2/MLonMCU/ai8x-training/data/CIFAR10/"
-                        "cifar-10-batches-py")
+def load_cifar_test(root):
+    """Load the CIFAR-10 test set (10000 imgs) as uint8 HWC [N,32,32,3] + labels.
+
+    root is the extracted "CIFAR-10 python version" folder.
+    """
     import pickle
-    with open(root / "test_batch", "rb") as f:
+    with open(pathlib.Path(root) / "test_batch", "rb") as f:
         d = pickle.load(f, encoding="bytes")
     data = d[b"data"].reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1)  # NHWC uint8
     labels = np.array(d[b"labels"], dtype=np.int64)
@@ -83,6 +84,8 @@ def main():
     ap.add_argument("--timeout", type=float, default=5.0)
     ap.add_argument("--no-wait-ready", action="store_true",
                     help="skip waiting for the EVAL_READY banner")
+    ap.add_argument("--data", default="data/cifar-10-batches-py",
+                    help="extracted CIFAR-10 python folder (contains test_batch)")
     ap.add_argument("--out", default=None, help="optional JSON results path")
     args = ap.parse_args()
 
@@ -91,7 +94,7 @@ def main():
     except ImportError:
         sys.exit("pyserial not installed: pip install pyserial")
 
-    data, labels = load_cifar_test()
+    data, labels = load_cifar_test(args.data)
     idx = pick_indices(labels, args.n, args.balanced)
     print(f"Evaluating {len(idx)} CIFAR-10 test images on model '{args.model}' "
           f"via {args.port}")

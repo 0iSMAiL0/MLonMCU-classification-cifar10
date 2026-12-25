@@ -1,7 +1,7 @@
 """
 cpu_vs_accel_plot.py — MAX78000 CNN accelerator vs Cortex-M4 (CMSIS-NN) only.
 
-Measured (final_models/MAX78000_CPU_VS_ACCELERATOR.md): same quantized nets run
+Measured (docs/06_cpu_vs_accelerator.md): same quantized nets run
 (a) on the dedicated CNN accelerator @50 MHz vs (b) entirely in software on the
 M4 core @100 MHz via Arm CMSIS-NN q7 kernels. Both timed with the same HW
 stopwatch (MXC_TMR_SW). Display name 'big' = the MAX 'common' net.
@@ -15,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = pathlib.Path(__file__).resolve().parent / "plots"; OUT.mkdir(exist_ok=True)
+OUT = pathlib.Path(__file__).resolve().parent.parent / "results" / "plots"; OUT.mkdir(exist_ok=True)
 
 # model (display) -> (accelerator_us, m4_cpu_us)  [measured]
 DATA = {

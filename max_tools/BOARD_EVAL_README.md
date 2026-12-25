@@ -46,11 +46,11 @@ The firmware prints `EVAL_READY\n` once at boot, then goes fully binary.
 1. In Eclipse, **Build + Debug (flash)** one `*_eval` project, e.g.
    `maxvgg_common_4bit_eval`. Let it run (it sits waiting for images).
    *Close the Eclipse serial console* so it doesn't steal `/dev/ttyACM0`.
-2. From the PROJECT dir:
+2. From the repository root:
    ```bash
-   .venv/bin/python board_eval/run_board_eval.py \
+   python max_tools/run_board_eval.py \
        --port /dev/ttyACM0 --model common_4bit --n 100 --balanced \
-       --out results/board/common_4bit.json
+       --out results/max78000_board/common_4bit.json
    ```
    - `--n 100` images; `--balanced` = 10 per class (stratified, fairer small-N
      accuracy). Use `--n 1000 --balanced` for a tighter estimate (~6 min).

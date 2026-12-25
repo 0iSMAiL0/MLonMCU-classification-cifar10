@@ -12,7 +12,7 @@ We just standardize-if-the-model-expects-it; the assertion catches a mismatch.
 Pass --no-standardize for raw-trained models (coral_out_raw).
 
 USAGE:
-  python gen_cifar_header.py --model ../coral_out/tflite/F4_coral_mobilenet_int8.tflite \
+  python gen_cifar_header.py --model ../models/coral/tflite/F4_coral_mobilenet_int8.tflite \
       --per-class 200            # -> cifar_test.bin + cifar_test_labels.h
   python gen_cifar_header.py --model ../coral_out_raw/tflite/F4_coral_mobilenet_int8.tflite \
       --per-class 200 --no-standardize
